@@ -27,7 +27,7 @@ const buzz = p => { try { navigator.vibrate?.(p); } catch {} };
 let toastT; function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
 
 /* ---------- rəsm ---------- */
-const BOTTLE = `<img src="icons/butulka.webp" alt="" draggable="false">`;
+const BOTTLE = `<svg viewBox="0 0 90 260" aria-hidden="true"><path fill="#1c8a5f" d="M36 34h18v46c0 16 24 24 24 54v98c0 13-7 20-20 20H32c-13 0-20-7-20-20v-98c0-30 24-38 24-54z"/><path fill="#ffd23f" d="M32 8c0-3 2-5 5-5h16c3 0 5 2 5 5v26H32z"/><path fill="#d9a514" d="M32 26h26v8H32z"/><path fill="#fbf1d9" d="M12 134h66v96H12z"/><path fill="#7ad3f0" d="M12 134h9v96h-9z"/><path fill="#ff6242" d="M69 134h9v96h-9z"/><path fill="none" stroke="#7be0b3" stroke-width="5" stroke-linecap="round" d="M42 46v38c0 12-15 19-19 36"/><text transform="translate(45 182) rotate(-90)" text-anchor="middle" dy=".3em" textLength="84" lengthAdjust="spacingAndGlyphs" font-family="Onest,sans-serif" font-weight="900" font-size="25" fill="#14221e">vasivvv</text></svg>`;
 const I = { back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', menu: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',
   micoff: '<svg viewBox="0 0 24 24"><path d="M9 9V6a3 3 0 016 0v5M15 14a3 3 0 01-6-1M5 11a7 7 0 0011 5.7M19 11a7 7 0 01-.5 2.6M12 18v3M4 4l16 16"/></svg>' };
