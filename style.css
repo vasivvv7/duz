@@ -36,7 +36,7 @@ button { cursor: pointer; border: 0; background: none; padding: 0; touch-action:
 .home h1 { font-size: clamp(58px, 19vw, 88px); }
 .home h1 span { display: block; } .home .t1 { color: var(--truth); } .home .t2 { color: var(--dare); }
 .home .art { flex: 1; min-height: 190px; display: grid; place-items: center; }
-.home .art svg { height: min(36vh, 320px); width: auto; transform: rotate(38deg); }
+.home .art img { height: min(36vh, 320px); width: auto; transform: rotate(38deg); }
 .mode { display: block; width: 100%; text-align: left; padding: 16px 18px; border-radius: 18px; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--line); }
 .mode b { display: block; font-size: 20px; font-weight: 850; letter-spacing: -.02em; } .mode span { font-size: 14px; color: var(--dim); }
 .mode.main { background: var(--cream); color: var(--ink); box-shadow: none; } .mode.main span { color: rgb(20 34 30 / .72); }
@@ -67,7 +67,7 @@ select.field option { color: var(--ink); }
 .table { position: relative; width: min(100%, 54dvh); aspect-ratio: 1; margin: 0 auto; }
 .disc { position: absolute; inset: 15%; border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 7px rgb(0 0 0 / .16); }
 .disc::after { content: ""; position: absolute; inset: 5%; border-radius: 50%; border: 2px dashed rgb(20 34 30 / .2); }
-.bottle { position: absolute; inset: 19%; display: grid; place-items: center; z-index: 1; } .bottle svg { height: 100%; }
+.bottle { position: absolute; inset: 19%; display: grid; place-items: center; z-index: 1; } .bottle img { height: 100%; min-height: 0; pointer-events: none; }
 .seat { position: absolute; transform: translate(-50%, -50%); z-index: 2; max-width: var(--w, 92px); padding: 5px 10px; border-radius: 14px; font-weight: 800; font-size: var(--f, 14px); line-height: 1.25; background: var(--c); color: var(--ink);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .3s; }
 .seat.off { opacity: .4; } .seat.hit { outline: 4px solid var(--fg); }

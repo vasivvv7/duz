@@ -1,6 +1,6 @@
 // Oflayn iş: bütün fayllar ilk girişdə yaddaşa düşür. İnternet varsa həmişə təzəsi gəlir.
-const CACHE = 'duz-v1';
-const CORE = ['./', './index.html', './style.css', './cards.js', './engine.js', './net.js', './app.js', './fonts/onest-ext.woff2', './fonts/onest-latin.woff2', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const CACHE = 'duz-v2';
+const CORE = ['./', './index.html', './style.css', './cards.js', './engine.js', './net.js', './app.js', './fonts/onest-ext.woff2', './fonts/onest-latin.woff2', './manifest.webmanifest', './icons/butulka.webp', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('duz-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
