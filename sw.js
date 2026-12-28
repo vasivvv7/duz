@@ -1,5 +1,5 @@
 // Oflayn iş: bütün fayllar ilk girişdə yaddaşa düşür. İnternet varsa həmişə təzəsi gəlir.
-const CACHE = 'duz-v5';
+const CACHE = 'duz-v6';
 const CORE = ['./', './index.html', './style.css', './cards.js', './engine.js', './net.js', './turn.js', './voice.js', './app.js', './fonts/onest-ext.woff2', './fonts/onest-latin.woff2', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('duz-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

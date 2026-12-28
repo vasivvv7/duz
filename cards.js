@@ -42,6 +42,60 @@ yungul: { name: 'Yüngül', note: 'Hamı üçün, isinmək üçün', t: `
 3|Valideynlərinin hələ də bilmədiyi bir şeyi de.
 3|Özünü ən tənha hiss etdiyin an nə vaxt olub?
 3|On il əvvəlki özünə bir cümlə desən, nə deyərdin?
+1|Səhər oyananda birinci nə edirsən?
+1|Ən son hansı videoya gülməkdən yerə yıxılmısan?
+1|Zəngli saatı neçə dəfə təxirə salırsan?
+1|Hansı yeməyi hamı sevir, sən isə heç cür başa düşmürsən?
+1|Uşaqlıqda nəyə inanırdın ki, indi gülməli gəlir?
+1|Telefonunda oxunmamış neçə bildiriş var? Göstər.
+1|Liftdə tək qalanda nə edirsən?
+1|Hansı sözü həmişə səhv yazırsan?
+1|Özünlə ucadan danışırsan? Son dəfə nə demisən?
+1|Hansı filmin sonunda ağlamısan?
+1|Soyuducunu açıb nəyə baxdığını unutduğun olur?
+1|Ən uzun neçə saat yatmısan?
+1|Güzgü qarşısında ən çox hansı pozanı verirsən? Göstər.
+1|Heyvan olsaydın, hansı olardın və niyə məhz o?
+1|İlk telefonun hansı idi?
+1|Uşaqlıqda ləqəbin nə idi? Kim qoymuşdu?
+1|Hansı qoxu səni dərhal uşaqlığa qaytarır?
+1|Ən son nəyi itirib, sonra ağlasığmaz yerdə tapmısan?
+1|Heç vaxt öyrənə bilmədiyin sadə iş nədir?
+1|Sabah milyonçu olsan, birinci hansı mənasız şeyi alardın?
+1|Zamanda səyahət etsən, keçmişə gedərdin, yoxsa gələcəyə?
+1|Əlindən yaxşı gələn, amma heç nəyə yaramayan bacarığın nədir?
+1|Yuxunda gördüyün ən qəribə şey nə olub?
+1|Hansı səsə dözə bilmirsən?
+2|Kiməsə "yoldayam" deyib hələ çarpayıda olmusan? Son dəfə nə vaxt?
+2|Tanımadığın adama səhvən əl eləmisən? Sonra nə etdin?
+2|Hədiyyəni bəyənməyib "çox gözəldir" demisən? Nə idi?
+2|Ən son kimdən və nə üçün üzr istəmisən?
+2|Hansı alış-verişin qiymətini evdə az demisən?
+2|Zəng gələndə bilə-bilə açmadığın adam kimdir?
+2|Adını unutduğun adamla uzun-uzadı danışmısan? Necə canını qurtardın?
+2|Ən uzun neçə gün eyni paltarda qalmısan?
+2|Hansı şeyi başa düşmüş kimi baş yelləyib keçmisən?
+2|Yıxılanda ən çox harada biabır olmusan?
+2|Hansı yaşında özünü ən gülünc geyindirmisən?
+2|Kiminsə gizlicə şəklini çəkərkən tutulmusan?
+2|Son bir ayda ən tənbəl günün necə keçib?
+2|Evdə tək qalanda elədiyin, amma heç kimə demədiyin şey nədir?
+2|Səni nə ilə aldatmaq ən asandır?
+2|Hansı oyunda uduzanda əsəbiləşirsən?
+2|Kiməsə səhv yol göstərmisən? Bilərəkdən, yoxsa bilməyərəkdən?
+2|Ən son nəyi "sabah edərəm" deyib hələ etməmisən?
+2|Qonaqlıqda gizlicə nəyi atmısan və ya gizlətmisən?
+2|Şəkildə yaxşı çıxmaq üçün hansı fəndin var?
+3|Ən son nə vaxt özünlə fəxr etmisən?
+3|Kimin fikri sənin üçün lazım olduğundan çox vacibdir?
+3|Hansı qərarını geri qaytarmaq istərdin?
+3|İnsanlar sənin haqqında nəyi səhv başa düşür?
+3|Kiminsə qəlbini qırıb heç vaxt üzr istəməmisən? Danış.
+3|Hansı qorxun səni ən çox saxlayır?
+3|Çoxdan demək istədiyin, amma uddığın bir cümləni de.
+3|Hansı yalanın üstündə hələ də durursan?
+3|Həyatında ən cəsarətli addımın nə olub?
+3|Bir gün hər şeyi atıb getsən, hara gedərdin?
 `, d: `
 1t30|30 saniyə gülmə. Qalanlar səni güldürməyə çalışsın.
 1t20|20 saniyə toyuq kimi danış.
@@ -72,6 +126,41 @@ yungul: { name: 'Yüngül', note: 'Hamı üçün, isinmək üçün', t: `
 3|Ailə qrupuna təkcə bir toyuq emojisi göndər, heç nə izah etmə.
 3p|Qonşu masadan və ya otaqdan bir nəfərə "Səni haradansa tanıyıram" de.
 3|Ən köhnə şəklini tap və hamıya göstər.
+1t30|30 saniyə pişik kimi davran, kimsə səni çağırsa, saymazlıq et.
+1|Adını tərsinə de. Növbəti raundda hamı səni elə çağırsın.
+1t20|20 saniyə kinodakı yavaş kadr kimi hərəkət et.
+1|Sol əlinlə adını yaz və göstər. Solaxaysansa, sağ əlinlə.
+1t30|Xəbər aparıcısı kimi bu gün səhər yeməyində nə yediyini elan et.
+1|Ən qorxulu səsinlə "nənə, çay süz" de.
+1t20|20 saniyəyə "k" hərfi ilə başlayan səkkiz söz de.
+1|Yaxınlıqdakı ən adi əşyanı muzey bələdçisi kimi təqdim et.
+1t30|Yemək verilişindəki kimi havadan yumurta bişir.
+1|Beş müxtəlif gülüş göstər: utancaq, hiyləgər, qorxulu, saxta, səmimi.
+1t15|15 saniyəyə bir nağılın bütün məzmununu danış.
+1|Telefon zəngi səsini ağzınla çıxar. Qalanlar cavab versin.
+1t30|Göz qırpmadan nə qədər dayanarsan? Hamı saysın.
+1|"Şüşə şüşəni üşütdü" cümləsini beş dəfə tez-tez de.
+1t30|30 saniyə yatmış adamın yuxuda danışmasını oyna.
+1|Ən yaxşı heyvan səsini çıxar. Qalanlar hansı heyvan olduğunu tapsın.
+2|Hamıya bir-bir bax və hərəsinə bir film adı seç.
+2t45|45 saniyə yalnız pıçıltı ilə danış, nə soruşsalar da.
+2|Gözünü yumub {x} necə geyinib, təsvir et.
+2t30|30 saniyə "hə" və "yox" demədən suallara cavab ver.
+2p|Çörək qırıntısı axtaran göyərçin kimi otağı bir dəfə dolan.
+2|Son çəkdiyin şəkli götür və ona dramatik film adı qoy.
+2t30|{x} nə desə, 30 saniyə tərcüməçi kimi "başqa dilə" çevir. Dil uydurmadır.
+2|Telefonunun ekran şəklini bir saatlıq öz ən pis selfinlə dəyiş.
+2t60|Bir dəqiqəyə hamını qondarma yoqaya apar. Hərəkətləri özün uydur.
+2|Qalanlar üç söz desin, sən onlardan bir qorxu hekayəsi qur.
+2p|Bir raund {x} haraya getsə, arxasınca mühafizəçi kimi get.
+2|Bir dostuna yalnız emojilərlə günün necə keçdiyini yaz.
+2t30|30 saniyə əllərini işlətmədən papağı və ya parçanı başından düşür.
+3|Son yazdığın üç mesajı dramatik teatr səsi ilə oxu.
+3|Dostuna yaz: "Bu gün səni yuxuda gördüm, kartof idin". Cavabı göstər.
+3|Mahnı oxuduğun 10 saniyəlik səsi bir dostuna göndər.
+3|"Story"yə qaşıq şəkli qoy və yaz: "Ən yaxın dostum". 10 dəqiqə qalsın.
+3p|Pəncərədən bir ağacı və ya maşını hamının adından salamla.
+3|Telefonundakı ən köhnə mesajı tap və oxu.
 ` },
 
 dostlar: { name: 'Dostlar', note: 'Bir-birinizi yaxşı tanıyırsınızsa', t: `
@@ -110,6 +199,56 @@ dostlar: { name: 'Dostlar', note: 'Bir-birinizi yaxşı tanıyırsınızsa', t: 
 3|Bizim yanımızda özünü olduğundan fərqli göstərdiyin nə var?
 3|Dostunun uğuruna sevinə bilmədiyin olub?
 3|Beş il sonra bu otaqdakılardan kiminlə danışmayacaqsan?
+1|{x} üçün bir film çəkilsəydi, adı nə olardı?
+1|Bu qrupda kim yeməyi hamıdan tez bitirir?
+1|Bizdən kim zombi hücumunda birinci tutular?
+1|Bu otaqda ən yaxşı zarafatı kim edir? Ən pisini?
+1|{x} hansı sözü ən çox işlədir?
+1|Birlikdə ən çox güldüyümüz gün hansı idi?
+1|Bizdən kim gizlicə məşhur olsa, heç təəccüblənməzsən?
+1|Bu qrupda kim sənə görə hesabı "sonra verərəm" deyib unudur?
+1|{x} ilə bir evdə yaşasan, birinci nə üstündə dalaşardınız?
+1|Kimin maşınına minməyə qorxursan?
+1|Bizdən kimin geyim dolabını oğurlamaq istərdin?
+1|Qrupumuza yeni ad qoysan, nə olardı?
+1|Bu otaqda ən çox kim telefona baxır?
+1|{x} hansı peşədə əla olardı, amma özü bilmir?
+1|Bizdən kim ən pis məsləhəti verir?
+1|Hansı ortaq xatirəmizi başqalarına danışmaqdan doymursan?
+2|Bizdən kiminsə göndərdiyi səsli mesajı axıra qədər dinləməmisən? Kimin?
+2|{x} haqqında nəyi hamı bilir, amma üzünə demir?
+2|Dostunun sirrini az qala ağzından qaçırmısan? Nə vaxt?
+2|Bu qrupda özünü kimə daha yaxın hiss edirsən?
+2|Bizdən kiminsə mesajını oxuyub üç gün sonra cavab yazmısan?
+2|{x} səndən daha yaxşı nə edir? Səmimi de.
+2|Hansı dostunun zövqünə etibar etmirsən?
+2|Kimin bişirdiyini tərifləyib, əslində yeyə bilməmisən?
+2|Bizsiz görüşüb sonra dana bilmədiyin olub?
+2|Bu otaqdakılardan kimə maşınının açarını verməzdin?
+2|{x} haqqında başqasından eşitdiyin ən gülməli şey nə olub?
+2|Qrupda yazılan hansı mesajı ekran şəkli edib başqasına göndərmisən?
+2|Dostlarından kiminsə paylaşımını yalnız ayıb olmasın deyə bəyənmisən?
+2|Bizdən kimin yerində bir gün olsan, ilk iş nəyi dəyişərdin?
+2|Mübahisəmizdə haqsız olduğunu bilib yenə də dediyindən dönməmisən?
+2|{x} ilə ən axmaq mübahisəniz nə üstündə olub?
+2|Dostlarından kim ailənə ən az xoş gəlir?
+2|Sənə verilən hədiyyəni başqa dostuna bağışlamısan? Kimə?
+2|Bizimlə görüşdən tez getmək üçün hansı bəhanən hazır olur?
+2|Bu otaqda ən yaxşı yalanı kim danışır?
+2|{x} haqqında bir şeyi düz bilib-bilmədiyini yoxla: o, ən çox nədən qorxur?
+3|Bizdən kimin sözü səni indiyə qədər incidir?
+3|Hansı dostuna olduğundan az vaxt ayırırsan?
+3|Bu qrupda özünü kənarda hiss etdiyin olub? Nə vaxt?
+3|{x} səni çətin vaxtda tək qoyub, yoxsa yanında olub? Danış.
+3|Bir dostunun səhvini gördün, amma demədin. Nə idi?
+3|Dostlarından kimə görə pis vərdiş qazanmısan?
+3|Bizdən kimlə bir il danışmasan, ən çox darıxardın?
+3|Dostluğumuzda səni ən çox nə yorur?
+3|{x} üçün hansı fədakarlığı edərdin, hansını yox?
+3|Dostlarından kimi əvvəl sevmirdin, indi sevirsən?
+3|Dostundan götürüb xarab etdiyin və boynuna almadığın şey var?
+3|Kiminlə dostluğunu yalnız alışdığın üçün saxlayırsan?
+3|Bu otaqda sənə ən düz sözü kim deyir?
 `, d: `
 1|Hər kəsə bir heyvan seç və niyə olduğunu izah et.
 1|{x} ilə baxışma yarışı et. Birinci gülən uduzur.
@@ -136,6 +275,39 @@ dostlar: { name: 'Dostlar', note: 'Bir-birinizi yaxşı tanıyırsınızsa', t: 
 3|{x} sənin profil şəklini seçsin, sabaha qədər qalsın.
 3|Hamıya bir-bir "Səndə dəyişərdim" cümləsini davam etdir.
 3|Səsli mesaj yaz: "Sən haqlı idin". {x} kimə göndəriləcəyini seçsin.
+1|{x} necə güləndə səs çıxarır? Göstər.
+1t30|30 saniyə {x} üçün vəkil ol: niyə həmişə gecikir, müdafiə et.
+1|Hamını yaşına yox, "ağlına" görə sıraya düz.
+1|{x} ilə eyni anda bir rəqəm deyin, birdən ona qədər. Düz gəlməsə, ikiniz də rəqs edin.
+1t45|Dostluğunuzun ilk gününü {x} ilə səhnələşdir.
+1|Hər kəs üçün gələcək peşə uydur, falçı kimi danış.
+1t30|{x} haqqında Vikipediya məqaləsi oxuyurmuş kimi danış.
+1|Qrupun himnini uydur. İki misra bəsdir.
+1|Bu otaqdan birini yalnız üç sözlə təsvir et, qalanlar tapsın.
+1t30|{x} bir hərəkət göstərsin, 30 saniyə hər cümlədən sonra onu et.
+1|Qrupdakı ən köhnə ortaq şəklinizi tap və göstər.
+2|{x} üçün iş elanı yaz: "Dost axtarılır". Tələbləri ucadan oxu.
+2t60|{x} səndən bir dəqiqə müsahibə alsın, sən dünya ulduzusan.
+2|Qalanlar bir söz seçsin. Növbəti raundda o sözü beş dəfə hiss etdirmədən işlət.
+2|Dostlardan birinə "Haqlıydın, mən səhv etmişəm" yaz. Nə haqda olduğunu sonra izah et.
+2|Telefonunda {x} necə yazılıb, hamıya göstər.
+2|{x} ilə olan yazışmandan ən gülməli mesajı tap, oxu.
+2t30|Qalanlar kim olduğunu tapana qədər bu otaqdakılardan birini danışmadan yamsıla.
+2p|{x} ilə ayaqqabı yarışı: kim bağını tez bağlasa, o birinə əmr verir.
+2|Hamı sənə bir qüsurunu desin. Hər birinə yalnız "çox sağ ol" de.
+2p|{x} üçün çay süz və ofisiant kimi təqdim et.
+2|Dostlarından üçünün nömrəsini əzbər de. Bilməsən, rəqs edirsən.
+2|{x} yerinə onun sevdiyi mahnını oxu.
+2t45|İki nəfər seç, 45 saniyə onların barışıq elçisi ol. Davanı özün uydur.
+2|Qrupun şəklini 10 dəqiqəlik bir meyvə ilə dəyiş. Meyvəni {x} seçsin.
+3|{x} sənin son beş axtarışından birini seçsin, səbəbini izah et.
+3|Bu otaqdan birinə çoxdan demədiyin təşəkkürü de. Zarafatsız.
+3|"Story"yə {x} ilə bir şəkil qoy və yaz: "Hər şeyi bilir".
+3|{x} telefonunda bir tətbiq seçsin, onu sabaha qədər açma.
+3|Hamı sənə eyni anda bir sual versin. Eşitdiyin birincisinə düz cavab ver.
+3|Bu otaqdakılara verdiyin, amma tutmadığın bir sözü de və yeni tarix təyin et.
+3|{x} haqqında həm ən yaxşı, həm ən zəhlətökən cəhəti bir cümlədə de.
+3|Uzaqda olan ortaq dostunuza zəng edin, hamı birdən "darıxmışıq" desin.
 ` },
 
 cutluk: { name: 'Cütlük', note: 'İki nəfər və ya cütlüklər üçün', t: `
@@ -167,6 +339,55 @@ cutluk: { name: 'Cütlük', note: 'İki nəfər və ya cütlüklər üçün', t:
 3|Məndən gizlətdiyin yazışma var?
 3|Sevildiyini ən çox nə vaxt hiss edirsən?
 3|Məndən nəyi istəməyə utanırsan?
+1|Telefonunda mənim adım necə yazılıb?
+1|Birinci kim yazmışdı? Nə yazmışdı?
+1|Mənim bişirdiyim ən dadlı yemək hansıdır?
+1|Məni hansı heyvana oxşadırsan?
+1|Birlikdə baxdığımız hansı filmdə yatmısan?
+1|Mənim ən sevdiyim yeməyi bilirsən? De görək.
+1|İlk görüşümüzdə nə geyinmişdim?
+1|Yuxudan oyananda necə görünürəm? Düzünü de.
+1|Səncə, bizdən kim daha romantikdir?
+1|Mənim hansı sözümü dostların yanında təkrar edirsən?
+1|Birlikdə hansı yeməyi heç vaxt bişirməyək?
+1|Bizim haqqımızda film olsa, janrı nə olardı?
+1|Mənim hansı şəklim ən çox xoşuna gəlir?
+1|Bizdən kim daha çox yatır?
+1|Mənimlə tanış olandan bəri nəyi öyrənmisən?
+1|İlk görüşdən əvvəl nə qədər hazırlaşmısan?
+2|Mənim hansı dostum sənə xoş gəlmir?
+2|Mənə görə dinlədiyin, amma sevmədiyin mahnı var?
+2|Hansı hədiyyəmi bəyənməmisən, amma deməmisən?
+2|Mənə acığın tutanda nə edirsən ki, mən hiss etmirəm?
+2|Valideynlərinə məni birinci dəfə necə təsvir etmisən?
+2|Mənim hansı vərdişimə hələ öyrəşə bilmirsən?
+2|Bizdən kim birinci üzr istəyir? Niyə?
+2|Mən hansı sözü deyəndə bilirsən ki, işlər pisdir?
+2|Mənə görə hansı planından əl çəkmisən?
+2|Birlikdə olduğumuz ən gülməli biabırçılıq nə olub?
+2|Məni kimə tərifləmisən və nə demisən?
+2|Mənim haqqımda ilk səhv fikrin nə idi?
+2|Uzaqda olanda məni sənə nə xatırladır?
+2|Mən xəstələnəndə nə düşünürsən: yazığım gəlir, yoxsa şişirdir?
+2|Məndən xahiş etdiyin, amma mənim unutduğum nə var?
+2|Bir gün rollarımızı dəyişsək, birinci nə edərdin?
+2|Mənim hansı qərarımla razı deyildin, amma susdun?
+2|Nə vaxt başa düşdün ki, bu, ciddidir?
+2|Sənə görə ən uzun küsülü qalmağımız niyə olub?
+2|Mən hansı xırda şeyi edəndə günün gözəlləşir?
+3|Mənimlə danışmağa çətinlik çəkdiyin mövzu hansıdır?
+3|Mənə görə dəyişdiyin, amma peşman olduğun şey var?
+3|Yanımda özünü nə vaxt tək hiss etmisən?
+3|Mənim hansı sözüm səni ən çox incidib?
+3|Bizi ayırsa-ayırsa, nə ayırar?
+3|Gələcəyimiz haqqında ən böyük arzun nədir?
+3|Pul mövzusunda məndən nəyi gizlətmisən?
+3|Sənə nəyi daha tez-tez deməyimi istərdin?
+3|Bizim üçün etdiyin, amma mənim görmədiyim nə var?
+3|Mən olmasaydım, bu gün harada olardın?
+3|Hansı mübahisəmiz əslində hələ bitməyib?
+3|Mənə ən çox nə vaxt ehtiyacın olub?
+3|Bizdə başqa cütlüklərdən fərqli nə var?
 `, d: `
 1t60|Bir dəqiqə danışmadan bir-birinizin gözünə baxın.
 1|Tərəf müqabilinə üç səbəb de: onu niyə seçmisən.
@@ -186,6 +407,39 @@ cutluk: { name: 'Cütlük', note: 'İki nəfər və ya cütlüklər üçün', t:
 3|Söz ver: bu həftə onun istədiyi bir şeyi edəcəksən. Nə olduğunu o desin.
 3p|Qulağına heç kimin eşitmədiyi bir cümlə pıçılda.
 3|İlk mesajlaşmanızı tapıb ucadan oxu.
+1|Onun üçün 10 saniyəlik sevgi mahnısı uydur və oxu.
+1t30|30 saniyə onun kimi danış: sözləri, tonu, hər şeyi.
+1|İlk görüşünüzü bir dəqiqəlik səhnəcik kimi oynayın.
+1|Onun üç ən gözəl cəhətini satıcı kimi reklam et.
+1t30|Onun gününün necə keçdiyini təxmin et və danış. O, düzəltsin.
+1|İkiniz eyni anda bir film adı deyin. Düz gəlməsə, növbəti filmi o seçir.
+1p|Onunla selfi çək: ikiniz də ən gülməli üzünüzlə.
+1|Münasibətinizi üç emoji ilə yaz, o izah etsin.
+1t20|20 saniyə onu tanımırmış kimi tanış ol.
+1|Onun ən çox işlətdiyi cümləni onun səsi ilə de.
+1|Birlikdə gizli salam uydurun və hamıya göstərin.
+2|Onun haqqında beş suala cavab ver, sualları o versin. Üçdən az bilsən, cəza çək.
+2p|Gözüyumulu onun üzünü barmağınla havada çək, sonra kağızda göstər.
+2|Elçilik səhnəsi oynayın: sən qızın atasısan, o isə oğlan evi.
+2p|Növbəti raunda qədər onun yerinə suyu, çayı sən gətir.
+2|Ona dörd fəsil üçün dörd görüş planı de.
+2t60|Bir dəqiqə yalnız tərif de. Təkrar etsən, yenidən başla.
+2p|Saçını onun istədiyi kimi düzəlt, iki raund elə qal.
+2|Birlikdə ən son güldüyünüz videonu tapıb göstərin.
+2|Onun yerinə bir raundluq qərarları sən yox, o versin: doğruluq, yoxsa cəsarət.
+2t45|Son mübahisənizi rolları dəyişərək 45 saniyə oynayın.
+2|Onun anasına və ya bacısına salam yaz, halını soruş.
+2p|Kürək-kürəyə durun. Üç suala baş hərəkəti ilə cavab verin, eyni cavabları sayın.
+2|Ona nikah masasındakı kimi üç söz ver. Biri gülməli olsun.
+2p|Onun əlini oxuyan falçı ol, gələcəyinizi danış.
+3|Ona heç vaxt demədiyin bir təşəkkürü indi de.
+3|Birlikdə çəkilmiş şəkli "story"yə qoy, yazını o seçsin.
+3|Telefonunu bir raundluq ona ver. O, yalnız qalereyana baxa bilər.
+3p|Onun əlindən tut və bir dəqiqə yalnız gələcəkdən danış.
+3|Bir illik gələcəyə səsli mesaj yaz: ona bu günü xatırlat. Saxla.
+3|Növbəti görüşün planını indi, hamının qarşısında tam qur: gün, saat, yer.
+3p|Onu qucaqla və o deyənə qədər buraxma.
+3|Onu niyə sevdiyini hamının qarşısında bir cümlə ilə de.
 ` },
 
 aile: { name: 'Ailə', note: 'Böyüklər və uşaqlar bir yerdə', kid: 1, t: `
@@ -212,6 +466,55 @@ aile: { name: 'Ailə', note: 'Böyüklər və uşaqlar bir yerdə', kid: 1, t: `
 3|Ailədən kimə çoxdan "çox sağ ol" deməmisən? İndi de.
 3|Uşaqlığında nəyi səhv başa düşmüsən?
 3|Ailənin sənə öyrətdiyi ən vacib şey nədir?
+1|Evdə ən rahat yer haradır və ora kim oturanda əsəbiləşirsən?
+1|Ailədə kim ən yüksəkdən gülür?
+1|Uşaqlıqda ən sevdiyin oyuncaq nə idi? İndi haradadır?
+1|{x} hansı heyvana oxşayır və niyə?
+1|Nənənin və ya babanın ən məşhur sözü nədir?
+1|Hansı yeməyi sənə zorla yedirdiblər?
+1|Cizgi filmi qəhrəmanı olsan, kim olardın?
+1|Evdə səhərlər ən gec kim oyanır?
+1|Televizorun pultu ən çox kimdə olur?
+1|Sirli bir otağın olsaydı, içində nə olardı?
+1|Ailəmiz komanda olsa, kapitan kim olardı?
+1|Ən sevdiyin dondurma dadı hansıdır? Ən qəribəsini uydur.
+1|Dinozavrla dost olsan, onu harada gizlədərdin?
+1|Bu gün səni nə güldürdü?
+1|{x} səhərlər necə olur: gülərüz, yoxsa yuxulu?
+1|Evdə itən corablar, səncə, hara gedir?
+1|Bir gün ailədə böyük sən olsan, hansı qaydanı qoyardın?
+1|Şənbə günü üçün ən gözəl planın nədir?
+1|Kosmosa kimi özünlə aparardın?
+1|Ən uzun ad verə bilsəydin, itə və ya pişiyə nə ad qoyardın?
+1|Hansı meyvə olsaydın, səni kim yeyərdi?
+2|Ən son kimə kömək etmisən? Necə?
+2|Gecə qaranlıqda nədən qorxurdun?
+2|Kiminsə payını gizlicə yemisən? Etiraf et.
+2|{x} sənə nəyi öyrədib?
+2|Uşaqlıqda nəyi sındırıb gizlətmisən? Tapdılar?
+2|Hansı ailə şəklindən utanırsan?
+2|Hansı ailə əhvalatı hər bayramda yenidən danışılır?
+2|Dərs oxuyuram deyib əslində nə etmisən?
+2|Valideynlərinin hansı qaydasını indi doğru sayırsan?
+2|Yalandan "xəstəyəm" demisən? Nə üçün?
+2|Ailədə kiminlə sirr bölüşmək ən asandır?
+2|{x} səni ən son nə vaxt təəccübləndirib?
+2|Aldığın hansı hədiyyəni heç vaxt unutmayacaqsan?
+2|Məktəbdə müəllim sənə nəyə görə irad tutub?
+2|Ailədən kim yolu ən çox azır?
+2|Qonaq gələndə evdə nə dəyişir?
+2|Bir gün telefonsuz qalsaq, birlikdə nə edərdik?
+2|Ailəmizin ən gülməli bayram xatirəsi hansıdır?
+2|Kimin səsini telefonda həmişə başqası ilə qarışdırırlar?
+3|Ailədə kiminlə daha çox vaxt keçirmək istərdin?
+3|Kimə "bağışla" deməlisən? İndi yaxşı vaxtdır.
+3|Səni evdə ən çox nə xoşbəxt edir?
+3|Böyüklərdən hansı məsləhət sənin işinə yarayıb?
+3|Uşaqlığına bir günlük qayıtsan, hansı günü seçərdin?
+3|{x} haqqında nə ilə fəxr edirsən?
+3|Ailədə kimin əməyi az görünür?
+3|Nə vaxt özünü bu evdə ən güclü hiss etmisən?
+3|Uşağına və ya nəvənə hansı ailə adətini ötürmək istərdin?
 `, d: `
 1t30|30 saniyə pinqvin kimi gəz.
 1|Üç heyvanı səssiz göstər, qalanlar tapsın.
@@ -231,6 +534,43 @@ aile: { name: 'Ailə', note: 'Böyüklər və uşaqlar bir yerdə', kid: 1, t: `
 2p|{x} ilə kürək-kürəyə oturun və birlikdə ayağa qalxın.
 3p|Sabah səhər yeməyini hazırlayacağına söz ver.
 3|Ailənin hər üzvünə bir təşəkkür de.
+1t30|30 saniyə yatmış ayını oyna. Qalanlar səni oyatmağa çalışsın, toxunmadan.
+1|Dondurma satan robot ol və hamıya bir dondurma təklif et.
+1t30|30 saniyə hər sözü mahnı kimi uzat.
+1|Üç əşyadan bir oyuncaq uydur və necə oynandığını göstər.
+1|Ən gülməli üzünü göstər, ən yaxşısını hamı seçsin.
+1t20|20 saniyə pəhləvan kimi əzələlərini göstər və fəxrlə danış.
+1|Qatar ol: {x} arxana düşsün, ikiniz stansiyaları elan edin.
+1|Gözünü yum, qalanlar bir səs çıxarsın, nə olduğunu tap.
+1t30|30 saniyə meymun kimi banan axtar.
+1|Dörd nəfərin səsini yamsıla: ana, ata, nənə, müəllim.
+1t45|45 saniyəyə bir ev və bir günəş çək. Hamı qiymət versin.
+1|"Keçəl keçini keçidə keçirdi" cümləsini üç dəfə tez de.
+1p|Əlində qaşıq, qaşığın üstündə kiçik bir şey, otağı keç və düşürmə.
+1|Hər kəsə bir superqüvvə payla və niyəsini de.
+1t30|Kloun ol və bir nəfəri güldür.
+1|Evdəki bir əşyanın dili olsa, nə deyərdi? Onun səsi ilə danış.
+1t20|20 saniyəyə evdən bir yumru, bir kvadrat əşya tapıb göstər.
+1p|{x} ilə daş, qayçı, kağız oyna. Uduzan üç dəfə tullansın.
+1|Bir ağac ol: külək əsir, yağış yağır, quş qonur.
+2|Ailədən kiminsə uşaqlıq əhvalatını onun yerinə danış.
+2t30|30 saniyə müəllim ol və {x} üçün gülməli dərs keç.
+2p|Stolu yığmağa və ya qabları aparmağa kömək et.
+2|Ailə himni uydur: iki misra, hamı birlikdə oxusun.
+2t60|Bir dəqiqəlik kukla tamaşası göstər: kukla kimi corab və ya əlini işlət.
+2|Uzaqda olan qohuma hamılıqla salam videosu çəkin.
+2p|{x} gözünü yumsun, sən onu sözlə otağın o biri tərəfinə apar.
+2|Kağız təyyarə düzəlt və ən uzağa at.
+2t45|45 saniyə baba və ya nənə ol, "bizim vaxtımızda" ilə başla.
+2|Hamı bir söz desin, sən həmin sözlərlə bir nağıl qur.
+2p|Balışı başının üstündə saxla və on addım yeri.
+2|Köhnə ailə şəkli tap və o günü danış.
+2t30|Yalnız sualla danışan detektiv ol: evdə nə itib, tap.
+3|Bu həftə bir ev işini başqasının yerinə görəcəyinə söz ver.
+3|Ailədən birinə indi ucadan "səni çox istəyirəm" de.
+3|Sabah telefonsuz bir saat təklif et və birlikdə nə edəcəyinizi seç.
+3p|Hamını bir yerə yığ və qrup qucaqlaşması elə.
+3|Ailəyə kiçik bir məktub yaz, üç cümlə, və ucadan oxu.
 ` },
 
 baki: { name: 'Bakı', note: 'Şəhəri tanıyanlar üçün', t: `
@@ -256,6 +596,55 @@ baki: { name: 'Bakı', note: 'Şəhəri tanıyanlar üçün', t: `
 3|Bakıda heç vaxt qayıtmadığın yer var? Niyə?
 3|Bulvarda kimisə görüb yolunu dəyişmisən? Kimi?
 3|"El nə deyər" deyə etmədiyin nə olub?
+1|Bakıda gün batımına ən yaxşı haradan baxılır?
+1|Metroda ən sevdiyin və ən sevmədiyin stansiya hansıdır?
+1|Qutabı nə ilə yeyirsən: ət, göyərti, yoxsa balqabaq?
+1|Çayı mürəbbə ilə içirsən, yoxsa qənd ilə?
+1|Bulvarda ilk dəfə nə vaxt velosiped sürmüsən?
+1|Dənizkənarı bağlardan hansına ən çox getmisən?
+1|"İndi çatıram" deyib ən uzun kimi gözlətmisən?
+1|Toyda hansı mahnı çalınanda yerində otura bilmirsən?
+1|Bakıya qonaq gəlsə, birinci hara apararsan?
+1|Hansı küçənin adını hələ də köhnə adı ilə deyirsən?
+1|Şəhərdə ən dadlı qənnadı məmulatı haradadır?
+1|Həyətinizdə ən məşhur adam kimdir və niyə?
+1|Uşaqlıqda həyətdə hansı oyunu oynayırdınız?
+1|Yayda bağda, yoxsa şəhərdə?
+1|Piti, dolma, plov: birini ömürlük seç.
+1|Qız qalası haqqında bildiyin ən maraqlı şey nədir?
+1|Tıxacda vaxtını necə keçirirsən?
+1|Ən çox hansı marşrutla getmisən?
+1|Novruzda hansı şirniyyatı birinci götürürsən?
+1|Kafedə "mən çox acmıram" deyib nə sifariş verirsən?
+2|Toyda ən çox nəyə görə darıxırsan?
+2|Zərfin içinə pulu az qoyub adını yazmağı "unutmusan"?
+2|Avtobusda qoca minəndə yatmış kimi etmisən?
+2|Qonşudan duz istəyib başqa nə öyrənmisən?
+2|Taksi sürücüsünə özün haqqında uydurma hekayə danışmısan? Kim olmusan?
+2|Bazarda alver edib axırda daha baha almısan?
+2|Küləyə görə hansı biabırçılığın olub?
+2|"Qohumdur" deyib tanımadığın adamla görüşmüsən?
+2|Çayxanada ən uzun neçə saat oturmusan?
+2|Kafedə kimisə görüb menyunun arxasında gizlənmisən?
+2|Hansı qohumun hər dəfə eyni sualı verir? Nə soruşur?
+2|Binanızın "WhatsApp" qrupunda ən qəribə mesaj nə olub?
+2|Toyda oturduğun masadan qaçmaq istəmisən? Kim oturmuşdu?
+2|Bakıda azmısan? Harada?
+2|Növbəyə durmamaq üçün hansı fəndi işlətmisən?
+2|Bağda manqal yandıranda ən böyük fəlakətin nə olub?
+2|"Tanışın var?" sualını ən son nə üçün vermisən?
+2|Bir toya getməmək üçün xəstə olmusan? Hansı xəstəliklə?
+2|Kimə görə şəhərin o başına getmisən?
+2|Dayanmaq qadağan olan yerdə maşın saxlayıb və ya saxlatdırıb peşman olmusan?
+3|Bakıdan getsən, birinci nə üçün darıxardın?
+3|Bu şəhərdə səni ən çox nə yorur?
+3|Hansı küçədən keçəndə ürəyin sıxılır və ya döyünür?
+3|"Qonşular nə deyər" deyə səni nədən saxlayıblar?
+3|Qohumlardan kimə nəyi üzünə deyə bilmirsən?
+3|Dostunla sevdiyin, indi isə tək getdiyin yer var?
+3|Şəhərə ilk gələndə və ya uşaq vaxtı səni nə heyran etmişdi?
+3|Ailənin sənin üçün qurduğu hansı planı pozmusan?
+3|Bakıda bir şeyi dəyişmək sənin əlində olsaydı, nə olardı?
 `, d: `
 1t30|30 saniyə bazar satıcısı kimi pomidor sat.
 1|Metrodakı kimi elan et: "Ehtiyatlı olun, qapılar bağlanır". Növbəti stansiyanı uydur.
@@ -273,6 +662,38 @@ baki: { name: 'Bakı', note: 'Şəhəri tanıyanlar üçün', t: `
 3|Bibinə və ya xalana "Mənə qız/oğlan tapdın?" yaz və göstər.
 3p|Pəncərədən və ya eyvandan "Bakı, səni sevirəm!" qışqır.
 3|"Story"yə bulvar şəkli qoy və yaz: "Kimsə var?"
+1t30|30 saniyə bulvarda qarğıdalı sat. Alıcı {x} olsun.
+1|Toyda qonaq qarşılayan oğlan evi kimi hamını bir-bir salamla.
+1t30|Tıxacda qalmış sürücü ol, 30 saniyə söylən. Söyüşsüz.
+1|Turist bələdçisi ol və bu otağı "qədim abidə" kimi tanıt.
+1t30|30 saniyə xəzriyə qarşı yeri.
+1|Dönərçi ol: {x} üçün sifariş götür, sousları say.
+1t20|20 saniyəyə səkkiz metro stansiyası say.
+1|Qonaq evdən gedir: qapı ağzında bitməyən sağollaşmanı {x} ilə oynayın.
+1|Telefonda "Alo, eşidirsən? Şəbəkə yoxdur" səhnəsini oyna.
+1|Armudu stəkanda çay süzmək hərəkətini ustad kimi göstər.
+1t30|Televiziyada bazar qiymətlərini elan edən aparıcı ol.
+1|Beş rayon adı de və hərəsinin nə ilə məşhur olduğunu söylə.
+1|Bağa gedən ailənin maşınını səhnələşdir: hamı danışır, heç kim eşitmir.
+2|Elçi gəlmisən: {x} üçün "bir stəkan şirin çay" istə.
+2t45|45 saniyə toy videoçəkən ol və qonaqlara göstəriş ver.
+2|Bazarda alver: {x} satıcıdır, sən qiyməti yarıya endir.
+2t30|{x} haqqında "eşitmisiniz?" ilə başlayan zərərsiz qeybət uydur.
+2p|Toy girişi oyna: {x} ilə qol-qola girin, qalanlar əl çalsın.
+2|Mənzil satan rieltor ol və oturduğun yeri "dəniz mənzərəli" kimi sat.
+2t60|Bir dəqiqəlik çayxana filosofu ol. Mövzunu {x} versin.
+2|Bir qohuma "Halalınız olsun, bu gün sizi xatırladım" yaz.
+2|Meyxana qafiyəsi: hamı bir söz desin, sən hamısını bir bənddə işlət.
+2p|"Naz eləmə" tərzində otağı bir dəfə rəqslə dolan.
+2t30|Bina komendantı ol və hamıya lift haqqında xəbərdarlıq et.
+2|"Hesabı bölək" cümləsini üç cür de: utancaq, qəzəbli, romantik.
+2pt30|30 saniyə "Uzundərə" oyna, qaş-göz də olsun.
+3|"Story"yə yaz: "Kim çaya gəlir?" İlk cavabı ucadan oxu.
+3|Valideyninə yaz: "Evdə nə yemək var?" və cavabı göstər.
+3|Çoxdan zəng etmədiyin qohuma indi zəng et, halını soruş.
+3|Ən yaxın görüşdə hamıya qutab alacağına söz ver.
+3p|Yaxınlıqdakı kafe və ya mağaza satıcısına "işiniz avand olsun" de.
+3|Ailə qrupuna "Mən evlənirəm" yaz, bir dəqiqə sonra "zarafat" yaz.
 ` },
 
 adult: { name: '18+', note: 'Ən böyük paket', adult: 1, t: `
