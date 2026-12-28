@@ -28,7 +28,9 @@ let toastT; function toast(s) { const t = $('#toast'); t.textContent = s; t.clas
 
 /* ---------- rəsm ---------- */
 const BOTTLE = `<img src="icons/butulka.webp" alt="" draggable="false">`;
-const I = { back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', menu: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>' };
+const I = { back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', menu: '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',
+  micoff: '<svg viewBox="0 0 24 24"><path d="M9 9V6a3 3 0 016 0v5M15 14a3 3 0 01-6-1M5 11a7 7 0 0011 5.7M19 11a7 7 0 01-.5 2.6M12 18v3M4 4l16 16"/></svg>' };
 const icon = (k, act, label) => `<button class="icon" data-a="${act}" aria-label="${label}">${I[k]}</button>`;
 const btn = (label, act, cls = '', extra = '') => `<button class="btn ${cls}" data-a="${act}" ${extra}>${label}</button>`;
 
@@ -61,7 +63,8 @@ function openRoom(code, name, creating) {
   sess('id', me);
   const old = sess('room');
   anon = []; G = null; joinErr = '';
-  room = { code, me, seen: {}, beatAt: 0, lastBeat: Date.now(), helloAt: 0, pingAt: 0, onSince: 0 };
+  room = { code, me, seen: {}, beatAt: 0, lastBeat: Date.now(), helloAt: 0, pingAt: 0, onSince: 0, talking: new Set() };
+  room.voice = newVoice(room);
   if (creating) {
     G = E.newGame('online', { ...cfg, near: false }); Object.assign(G, { hostId: me, ep: 1, v: 1, used: load('used', []) });
     E.join(G, me, myName);
@@ -71,9 +74,21 @@ function openRoom(code, name, creating) {
   if (G) changed();
   view = 'game'; render();
 }
-function closeRoom() { if (room) { room.wire.close(); room = null; } }
+function closeRoom() { if (room) { room.voice.destroy(); room.wire.close(); room = null; } }
+function newVoice(r) {
+  const nameOf = id => (G && E.by(G, id)?.name) || 'Dostun';
+  return new Voice({
+    me: r.me, send: m => r.wire?.send(m), allowed: id => !!G && G.players.some(p => p.id === id),
+    onChange: () => { if (room === r) render(); },
+    onLevel: (id, on) => { if (on) r.talking.add(id); else r.talking.delete(id); if (room === r) paintTalk(); },
+    onFail: id => toast(nameOf(id) + ' ilə səs qurulmadı. Şəbəkə buna icazə vermir, Wi-Fi-ı yoxlayın'),
+    onJoin: id => { if (!r.voice.on) toast(nameOf(id) + ' səsli danışıqdadır. Mikrofona bas, qoşul'); else beep(620, .12); },
+  });
+}
+const paintTalk = () => app.querySelectorAll('[data-pid]').forEach(e => e.classList.toggle('talk', !!room && room.talking.has(e.dataset.pid)));
 function leaveRoom(msg) {
   const r = room;
+  r?.voice.destroy();
   if (r && G) {
     if (amHost()) {
       const next = E.here(G).find(p => p.id !== r.me), self = E.by(G, r.me);
@@ -109,6 +124,7 @@ function onMessage(m) {
     if (g.hostId === G.hostId) room.lastBeat = now;
     return;
   }
+  if (m.k === 'v') return room.voice.signal(m);
   if (m.k === 'q') {
     if (typeof m.text === 'string' && typeof m.id === 'string' && typeof m.to === 'string' && anon.length < 200 && !anon.some(x => x.id === m.id))
       anon.push({ id: m.id.slice(0, 20), to: m.to.slice(0, 40), text: m.text.slice(0, 160) });
@@ -166,7 +182,7 @@ function tick() {
   }
 }
 setInterval(tick, 250);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (room) { room.lastBeat = Date.now(); room.wire.wake(); } awake(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (room) { room.lastBeat = Date.now(); room.wire.wake(); room.voice.wake(); } awake(); } });
 let lock; async function awake() { try { if (G && view === 'game' && (!lock || lock.released)) lock = await navigator.wakeLock?.request('screen'); } catch {} }
 
 function cue() {
@@ -213,21 +229,31 @@ function joinView() {
   ${joinErr ? `<p role="alert"><b>${esc(joinErr)}</b></p>` : ''}<button class="btn main">Otağa gir</button></form>
   <div class="sec"><h2>Və ya özün aç</h2>${btn('Yeni otaq aç', 'create')}</div></div>`;
 }
-function topbar(title) { return `<div class="top"><b>${title}</b>${icon('menu', 'menu', 'Menyu')}</div>`; }
-function chips(kick) { return `<div class="names">${G.players.map(p => { const k = kick && amHost() && p.id !== room.me; return `<${k ? `button data-a="kick" data-v="${esc(p.id)}" aria-label="${esc(p.name)} adlı oyunçunu çıxart"` : 'span'} class="name ${p.on ? '' : 'off'}" style="--c:${color(p)}">${esc(p.name)}${p.id === room.me ? ' (sən)' : ''}${k ? '<i aria-hidden="true">×</i>' : ''}</${k ? 'button' : 'span'}>`; }).join('')}</div>`; }
+const micState = () => { const v = room.voice; return !v.on ? ['micoff', 'Səsli danışığa qoşul', ''] : !v.mic ? ['micoff', 'Mikrofonsuz dinləyirsən', 'listen'] : v.muted ? ['micoff', 'Mikrofonu aç', 'muted'] : ['mic', 'Mikrofonu bağla', 'live']; };
+function topbar(title) {
+  const m = room && micState();
+  return `<div class="top"><b>${title}</b><span class="tools">${m ? `<button class="icon mic ${m[2]}" data-a="mic" data-pid="${esc(room.me)}" aria-label="${m[1]}">${I[m[0]]}</button>` : ''}${icon('menu', 'menu', 'Menyu')}</span></div>`;
+}
+const inVoice = p => room && room.voice.has(p.id) ? `<span class="vm" role="img" aria-label="${room.voice.isMuted(p.id) ? 'səsdədir, mikrofonu bağlıdır' : 'səsdədir'}">${I[room.voice.isMuted(p.id) ? 'micoff' : 'mic']}</span>` : '';
+function voiceBox() {
+  const v = room.voice, n = G.players.filter(p => v.has(p.id)).length;
+  return `<div class="sec"><h2>Səsli danışıq</h2>${v.on ? `<div class="row">${v.mic ? btn(v.muted ? 'Mikrofonu aç' : 'Mikrofonu bağla', 'mic') : ''}${btn('Səsdən çıx', 'voiceoff')}</div><p class="dim small">${v.mic ? n + ' nəfər səsdədir.' : 'Mikrofona icazə yoxdur, yalnız dinləyirsən. Brauzerin ayarında icazə ver, sonra yenidən qoşul.'}</p>` : `${btn(v.busy ? 'Qoşulur…' : 'Səsə qoşul', 'mic', '', v.busy ? 'disabled' : '')}<p class="dim small">${n ? n + ' nəfər artıq səsdədir.' : 'Oyun boyu bir-birinizi eşidin. Ən yaxşısı qulaqlıqladır.'}</p>`}</div>`;
+}
+function chips(kick) { return `<div class="names">${G.players.map(p => { const k = kick && amHost() && p.id !== room.me; return `<${k ? `button data-a="kick" data-v="${esc(p.id)}" aria-label="${esc(p.name)} adlı oyunçunu çıxart"` : 'span'} class="name ${p.on ? '' : 'off'}" data-pid="${esc(p.id)}" style="--c:${color(p)}">${inVoice(p)}${esc(p.name)}${p.id === room.me ? ' (sən)' : ''}${k ? '<i aria-hidden="true">×</i>' : ''}</${k ? 'button' : 'span'}>`; }).join('')}</div>`; }
 function lobby() {
   tone(baseTone());
   const n = E.here(G).length, hostName = E.by(G, G.hostId)?.name;
   const c = G.cfg, desc = [c.adult && '18+', ...(c.adult === 2 ? [] : c.packs.map(x => PACKS[x]?.name))].filter(Boolean).join(', ');
   return topbar('Otaq') + `<div class="sec"><div class="field code" style="background:var(--cream);color:var(--ink)" aria-label="Otaq kodu">${esc(room.code)}</div>${btn('Dostlara link göndər', 'share', 'main')}</div>
   <div class="sec"><h2>${n} nəfər otaqdadır</h2>${chips(true)}</div>
-  ${amHost() ? settings(c) + `<div class="sec"><h2>Haradasınız?</h2><div class="seg"><button data-a="near" data-v="0" aria-pressed="${!c.near}">Uzaqdayıq</button><button data-a="near" data-v="1" aria-pressed="${!!c.near}">Bir yerdəyik</button></div><p class="dim small">${c.near ? 'Toxunma və bir yerdə olmaq tələb edən kartlar da çıxır.' : 'Yalnız uzaqdan edilə bilən kartlar çıxır. Zəng və ya video ilə oynayın.'}</p></div><div class="grow"></div>${btn(n < 2 ? 'Dostlarını gözləyirik' : 'Başla', 'start', 'main', n < 2 ? 'disabled' : '')}`
+  ${voiceBox()}
+  ${amHost() ? settings(c) + `<div class="sec"><h2>Haradasınız?</h2><div class="seg"><button data-a="near" data-v="0" aria-pressed="${!c.near}">Uzaqdayıq</button><button data-a="near" data-v="1" aria-pressed="${!!c.near}">Bir yerdəyik</button></div><p class="dim small">${c.near ? 'Toxunma və bir yerdə olmaq tələb edən kartlar da çıxır.' : 'Yalnız uzaqdan edilə bilən kartlar çıxır. Səsli danışığı açın və ya video zənglə oynayın.'}</p></div><div class="grow"></div>${btn(n < 2 ? 'Dostlarını gözləyirik' : 'Başla', 'start', 'main', n < 2 ? 'disabled' : '')}`
     : `<div class="sec"><h2>Seçilib</h2><p class="dim">${esc(desc)}. ${c.heat ? 'Birbaşa od.' : 'Yavaş-yavaş qızışır.'}</p></div><div class="grow"></div><p class="center dim">${esc(hostName)} oyunu başladacaq.</p>`}`;
 }
 function table() {
   const n = G.players.length, R = 41, w = n > 10 ? 58 : n > 7 ? 72 : 92, f = n > 10 ? 12 : n > 7 ? 13 : 14;
   return `<div class="table" style="--w:${w}px;--f:${f}px"><div class="disc"></div><div class="bottle" style="transform:rotate(${G.spin ? +G.spin.to || 0 : 0}deg)">${BOTTLE}</div>
-  ${G.players.map((p, i) => { const a = 2 * Math.PI * i / n; return `<div class="seat ${p.on ? '' : 'off'} ${G.phase === 'choose' && p.id === G.target ? 'hit' : ''}" style="--c:${color(p)};left:${(50 + R * Math.sin(a)).toFixed(2)}%;top:${(50 - (R + 3) * Math.cos(a)).toFixed(2)}%">${esc(p.name)}</div>`; }).join('')}</div>`;
+  ${G.players.map((p, i) => { const a = 2 * Math.PI * i / n; return `<div class="seat ${p.on ? '' : 'off'} ${G.phase === 'choose' && p.id === G.target ? 'hit' : ''}" data-pid="${esc(p.id)}" style="--c:${color(p)};left:${(50 + R * Math.sin(a)).toFixed(2)}%;top:${(50 - (R + 3) * Math.cos(a)).toFixed(2)}%">${inVoice(p)}${esc(p.name)}</div>`; }).join('')}</div>`;
 }
 const secret = () => room && E.here(G).length > 1 ? btn('Gizli sual yaz', 'anon') : '';
 const skipBtn = () => room && amHost() && !mine() ? '<button class="link" data-a="skip">Bu növbəni keç</button>' : '';
@@ -290,6 +316,7 @@ function render() {
   for (const [id, v] of keep) { const e = document.getElementById(id); if (e && same) e.value = v; }
   if (fid && same) { const e = document.getElementById(fid); if (e) { e.focus(); try { e.setSelectionRange(sel, sel); } catch {} } }
   render.key = view + (G?.phase || '') + (G?.turn || 0);
+  paintTalk();
   if (!same) scrollTo(0, 0); else scrollTo(0, y);
   if (same) app.querySelector('.card')?.style.setProperty('animation', 'none');
   if (view === 'game' && G?.phase === 'spin') {
@@ -303,7 +330,7 @@ function render() {
 function openSheet(html) { sheet.innerHTML = `<div class="in">${html}</div>`; if (!sheet.open) sheet.showModal(); }
 function closeSheet() { if (sheet.open) sheet.close(); }
 sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
-const rules = () => openSheet(`<h2>Necə oynanılır?</h2><ul><li>Butulka kimi göstərsə, o, doğruluq və ya cəsarət seçir.</li><li>Doğruluq 1 xal, cəsarət 2 xaldır.</li><li>İmtina edən və ya yalanı tutulan cəza kartı çəkir.</li><li>Dalbadal iki doğruluqdan sonra cəsarət gəlir.</li><li>Onlaynda dostlar cavaba inanıb-inanmadığına səs verir və gizli sual yaza bilir.</li></ul><p><b>Hər kartı keçmək olar.</b> Başqasına toxunmaq tələb edən kart yalnız o adam razıdırsa oynanılır.</p>${btn('Aydındır', 'close', 'main')}`);
+const rules = () => openSheet(`<h2>Necə oynanılır?</h2><ul><li>Butulka kimi göstərsə, o, doğruluq və ya cəsarət seçir.</li><li>Doğruluq 1 xal, cəsarət 2 xaldır.</li><li>İmtina edən və ya yalanı tutulan cəza kartı çəkir.</li><li>Dalbadal iki doğruluqdan sonra cəsarət gəlir.</li><li>Onlaynda dostlar cavaba inanıb-inanmadığına səs verir və gizli sual yaza bilir.</li></ul><p><b>Hər kartı keçmək olar.</b> Başqasına toxunmaq tələb edən kart yalnız o adam razıdırsa oynanılır.</p><p>Səsli danışıqda telefonlar birbaşa bağlanır, səs yazılmır.</p>${btn('Aydındır', 'close', 'main')}`);
 
 function setCfg(patch) {
   cfg = { ...cfg, ...patch }; delete cfg.near; save('cfg', cfg);
@@ -349,12 +376,19 @@ const A = {
   sound() { sound = !sound; save('sound', sound); A.menu(); },
   menu() {
     const playing = !['lobby', 'final'].includes(G.phase);
-    openSheet(`<h2>${room ? 'Otaq ' + esc(room.code) : 'Oyun'}</h2>${playing ? scores() : ''}${room && playing && amHost() ? `<b>Oyunçular</b>${chips(true)}` : ''}${playing && amHost() ? btn('Oyunu bitir, nəticəyə bax', 'end', 'main') : ''}${room ? btn('Linki göndər', 'share') : ''}<div class="row">${btn(sound ? 'Səsi bağla' : 'Səsi aç', 'sound')}${btn('Qaydalar', 'rules')}</div>${btn(room ? 'Otaqdan çıx' : 'Ana səhifə', 'leave')}<button class="link" data-a="close">Oyuna qayıt</button>`);
+    openSheet(`<h2>${room ? 'Otaq ' + esc(room.code) : 'Oyun'}</h2>${playing ? scores() : ''}${room && playing && amHost() ? `<b>Oyunçular</b>${chips(true)}` : ''}${playing && amHost() ? btn('Oyunu bitir, nəticəyə bax', 'end', 'main') : ''}${room ? (room.voice.on ? btn('Səsli danışıqdan çıx', 'voiceoff') : btn('Səsli danışığa qoşul', 'mic')) + btn('Linki göndər', 'share') : ''}<div class="row">${btn(sound ? 'Səsi bağla' : 'Səsi aç', 'sound')}${btn('Qaydalar', 'rules')}</div>${btn(room ? 'Otaqdan çıx' : 'Ana səhifə', 'leave')}<button class="link" data-a="close">Oyuna qayıt</button>`);
   },
   anon() {
     const ps = E.here(G).filter(p => p.id !== room.me);
     openSheet(`<h2>Gizli sual</h2><p>Bu adam doğruluq seçəndə sualın qarşısına çıxacaq. Kimin yazdığı göstərilmir.</p><form class="sec" data-f="anon"><select class="field" id="to" aria-label="Kimə">${ps.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select><textarea class="field" id="q" maxlength="160" required placeholder="Sualını yaz" aria-label="Sual"></textarea><button class="btn main">Göndər</button></form>${btn('Bağla', 'close')}`);
   },
+  async mic() {
+    const r = room, v = r?.voice; if (!v || v.busy) return; closeSheet();
+    if (v.on) { if (v.mic) { v.toggle(); toast(v.muted ? 'Mikrofon bağlandı' : 'Mikrofon açıqdır'); } else openSheet(`<h2>Yalnız dinləyirsən</h2><p>Mikrofona icazə verilməyib. Brauzerin ayarında bu sayta mikrofon icazəsi ver, səsdən çıx və yenidən qoşul.</p>${btn('Səsdən çıx', 'voiceoff', 'main')}${btn('Dinləməyə davam et', 'close')}`); return; }
+    const p = v.join(); render(); const ok = await p; if (room !== r) return; render();
+    toast(ok ? 'Səsdəsən, dostların səni eşidir' : 'Mikrofona icazə yoxdur, yalnız dinləyirsən');
+  },
+  voiceoff() { closeSheet(); room?.voice.leave(); toast('Səsdən çıxdın'); },
   img: shareImage,
 };
 const F = {

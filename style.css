@@ -105,3 +105,10 @@ dialog .btn.main { background: var(--ink) !important; color: var(--cream) !impor
 #toast { position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: var(--cream); font-weight: 700; padding: 12px 18px; border-radius: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 88vw; text-align: center; z-index: 9; }
 #toast.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* səsli danışıq */
+.tools { display: flex; gap: 8px; }
+.mic.live { background: var(--cream); color: var(--ink); } .mic.muted, .mic.listen { background: var(--ink); color: var(--cream); }
+.vm svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.vm { display: inline-block; vertical-align: -2px; margin-right: 4px; } .name .vm { margin-right: -2px; }
+.talk { box-shadow: 0 0 0 3px var(--bg), 0 0 0 7px #3ddc84; }
