@@ -8,7 +8,7 @@ const sess = (k, v) => { try { if (v === undefined) return JSON.parse(sessionSto
 
 let view = 'home', G = null, room = null, anon = [];
 let names = load('names', []), cfg = Object.assign({ packs: ['yungul', 'dostlar'], adult: 0, heat: 0 }, load('cfg', {}));
-let myName = load('me', ''), sound = load('sound', true), joinErr = '';
+let myName = load('me', ''), sound = load('sound', true), joinErr = '', invited = '';
 const total = id => E.DECK[id].t.length + E.DECK[id].d.length;
 const color = p => E.HUES[(+p.c || 0) % E.HUES.length];
 
@@ -170,7 +170,7 @@ function tick() {
   const inGame = G && E.by(G, room.me);
   if (!inGame) {
     if (now - room.helloAt > 1800) { room.helloAt = now; room.wire.send({ k: 'h', from: room.me, name: myName }); }
-    if (!G && now - room.onSince > 11000) { closeRoom(); joinErr = 'Bu kodla açıq otaq tapılmadı. Kodu yoxla, otağı açan oyunda olsun.'; view = 'join'; render(); }
+    if (!G && now - room.onSince > 11000) { closeRoom(); joinErr = invited ? 'Otaq hələ açıq deyil. Dostun oyunu açıq saxlasın, sonra yenidən yoxla.' : 'Bu kodla açıq otaq tapılmadı. Kodu yoxla, otağı açan oyunda olsun.'; view = invited ? 'invite' : 'join'; render(); }
     return;
   }
   if (now - room.pingAt > 5000) { room.pingAt = now; room.wire.send({ k: 'p', from: room.me, name: myName }); }
@@ -203,7 +203,7 @@ function home() {
   return `<div class="home" style="display:contents"><h1><span class="t1">Düz,</span><span class="t2">ya cürət?</span></h1><div class="art">${BOTTLE}</div>
   <div class="sec">${load('local', null)?.phase && load('local').phase !== 'lobby' ? btn('Yarımçıq oyuna davam et', 'resume') : ''}
   <button class="mode main" data-a="local"><b>Bir telefonda</b><span>Hamı bir yerdədir, internet lazım deyil</span></button>
-  <button class="mode" data-a="online"><b>Hərə öz telefonunda</b><span>Otaq aç, dostlar kodla girsin</span></button>
+  <button class="mode" data-a="online"><b>Hərə öz telefonunda</b><span>Otaq aç, dostlarına link at</span></button>
   <button class="link" data-a="rules">Necə oynanılır?</button></div></div>`;
 }
 function settings(c) {
@@ -219,6 +219,16 @@ function setup() {
   <div class="sec"><h2>Kim oynayır?</h2><form class="row" data-f="add"><input class="field" id="nm" maxlength="14" placeholder="Ad yaz" autocomplete="off" enterkeyhint="done" aria-label="Oyunçunun adı"><button class="btn main" style="flex:none;width:auto;min-height:52px">Əlavə et</button></form>
   <div class="names">${names.map((n, i) => `<button class="name" style="--c:${E.HUES[i % E.HUES.length]}" data-a="del" data-v="${i}" aria-label="${esc(n)} adını sil">${esc(n)}<i aria-hidden="true">×</i></button>`).join('') || '<span class="dim">Ən azı 2 nəfər lazımdır.</span>'}</div></div>
   ${settings(cfg)}<div class="grow"></div>${btn(names.length < 2 ? 'Ən azı 2 ad yaz' : 'Başla', 'startlocal', 'main', names.length < 2 ? 'disabled' : '')}`;
+}
+/* Dəvət linki: adı yadda olan birbaşa otağa düşür, yeni gələn yalnız adını yazır. */
+function openInvite(code, name) {
+  invited = code; joinErr = '';
+  if (name && name !== 'Qonaq') { openRoom(code, name, false); awake(); } else view = 'invite';
+}
+function inviteView() {
+  return `<div class="top">${icon('back', 'home', 'Geri')}<span></span></div>
+  <form class="mid" data-f="invite"><h2 class="who">Səni oyuna çağırırlar</h2><div class="sec"><h2>Adın</h2><input class="field" id="me" maxlength="14" value="${esc(myName === 'Qonaq' ? '' : myName)}" placeholder="Ad yaz" autocomplete="given-name" enterkeyhint="go" aria-label="Adın"></div>
+  ${joinErr ? `<p role="alert"><b>${esc(joinErr)}</b></p>` : ''}<button class="btn main">${joinErr ? 'Yenidən yoxla' : 'Oyuna qoşul'}</button></form>`;
 }
 function joinView() {
   tone('felt');
@@ -244,7 +254,7 @@ function lobby() {
   tone(baseTone());
   const n = E.here(G).length, hostName = E.by(G, G.hostId)?.name;
   const c = G.cfg, desc = [c.adult && '18+', ...(c.adult === 2 ? [] : c.packs.map(x => PACKS[x]?.name))].filter(Boolean).join(', ');
-  return topbar('Otaq') + `<div class="sec"><div class="field code" style="background:var(--cream);color:var(--ink)" aria-label="Otaq kodu">${esc(room.code)}</div>${btn('Dostlara link göndər', 'share', 'main')}</div>
+  return topbar('Otaq') + `<div class="sec"><h2>Dostunu çağır</h2>${btn('Dəvət linki göndər', 'share', 'main')}${btn('Linki kopyala', 'copylink')}<p class="dim small">Linkə basan birbaşa bu otağa düşür. Kodla da girmək olar: <b style="letter-spacing:.12em;color:var(--fg)">${esc(room.code)}</b></p></div>
   <div class="sec"><h2>${n} nəfər otaqdadır</h2>${chips(true)}</div>
   ${voiceBox()}
   ${amHost() ? settings(c) + `<div class="sec"><h2>Haradasınız?</h2><div class="seg"><button data-a="near" data-v="0" aria-pressed="${!c.near}">Uzaqdayıq</button><button data-a="near" data-v="1" aria-pressed="${!!c.near}">Bir yerdəyik</button></div><p class="dim small">${c.near ? 'Toxunma və bir yerdə olmaq tələb edən kartlar da çıxır.' : 'Yalnız uzaqdan edilə bilən kartlar çıxır. Səsli danışığı açın və ya video zənglə oynayın.'}</p></div><div class="grow"></div>${btn(n < 2 ? 'Dostlarını gözləyirik' : 'Başla', 'start', 'main', n < 2 ? 'disabled' : '')}`
@@ -308,7 +318,7 @@ const scores = () => `<div>${[...G.players].sort((a, b) => b.score - a.score).ma
 
 let lastHtml = '', anim;
 function render() {
-  const html = { home, setup, join: joinView, game }[view]();
+  const html = { home, setup, join: joinView, invite: inviteView, game }[view]();
   if (html === lastHtml) return;
   const act = document.activeElement, keep = [...app.querySelectorAll('input[id],textarea[id]')].map(e => [e.id, e.value]), fid = app.contains(act) ? act.id : '', sel = fid && act.selectionStart;
   const y = scrollY, same = render.key === view + (G?.phase || '') + (G?.turn || 0);
@@ -339,8 +349,9 @@ function setCfg(patch) {
 const curCfg = () => view === 'game' && G ? G.cfg : cfg;
 const enableAdult = () => { save('adult', true); setCfg({ adult: 1, packs: curCfg().packs.filter(p => p !== 'aile') }); };
 
+const inviteUrl = () => location.origin + location.pathname + '#' + room.code;
 const A = {
-  home() { joinErr = ''; if (location.hash) history.replaceState(null, '', location.pathname); view = 'home'; render(); },
+  home() { joinErr = ''; invited = ''; if (location.hash) history.replaceState(null, '', location.pathname); view = 'home'; render(); },
   local() { view = 'setup'; render(); }, online() { view = 'join'; render(); },
   rules, close: closeSheet,
   resume() { G = load('local', null); view = 'game'; render(); awake(); },
@@ -356,9 +367,13 @@ const A = {
     setCfg(patch);
   },
   startlocal() { G = E.newGame('local', { ...cfg, near: true }, names.map((n, i) => E.freshPlayer('p' + i, n, i))); G.used = load('used', []); view = 'game'; apply({ t: 'start' }); awake(); },
-  create() { openRoom(newCode(), $('#me').value, true); awake(); },
+  create() { invited = ''; openRoom(newCode(), $('#me').value, true); awake(); },
+  async copylink() {
+    const url = inviteUrl();
+    try { await navigator.clipboard.writeText(url); toast('Link kopyalandı, dostuna göndər'); } catch { openSheet(`<h2>Linki göndər</h2><p style="overflow-wrap:anywhere;user-select:all">${esc(url)}</p>${btn('Bağla', 'close', 'main')}`); }
+  },
   async share() {
-    const url = location.origin + location.pathname + '#' + room.code, text = `Düz, ya cürət? Otağıma gir: ${room.code}`;
+    const url = inviteUrl(), text = 'Düz, ya cürət? oynayırıq. Linkə bas, birbaşa otağa düş:';
     if (navigator.share) { try { await navigator.share({ title: 'Düz, ya cürət?', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(text + ' ' + url); toast('Link kopyalandı'); } catch { openSheet(`<h2>Linki göndər</h2><p style="overflow-wrap:anywhere;user-select:all">${esc(url)}</p>${btn('Bağla', 'close', 'main')}`); }
   },
@@ -376,7 +391,7 @@ const A = {
   sound() { sound = !sound; save('sound', sound); A.menu(); },
   menu() {
     const playing = !['lobby', 'final'].includes(G.phase);
-    openSheet(`<h2>${room ? 'Otaq ' + esc(room.code) : 'Oyun'}</h2>${playing ? scores() : ''}${room && playing && amHost() ? `<b>Oyunçular</b>${chips(true)}` : ''}${playing && amHost() ? btn('Oyunu bitir, nəticəyə bax', 'end', 'main') : ''}${room ? (room.voice.on ? btn('Səsli danışıqdan çıx', 'voiceoff') : btn('Səsli danışığa qoşul', 'mic')) + btn('Linki göndər', 'share') : ''}<div class="row">${btn(sound ? 'Səsi bağla' : 'Səsi aç', 'sound')}${btn('Qaydalar', 'rules')}</div>${btn(room ? 'Otaqdan çıx' : 'Ana səhifə', 'leave')}<button class="link" data-a="close">Oyuna qayıt</button>`);
+    openSheet(`<h2>${room ? 'Otaq ' + esc(room.code) : 'Oyun'}</h2>${playing ? scores() : ''}${room && playing && amHost() ? `<b>Oyunçular</b>${chips(true)}` : ''}${playing && amHost() ? btn('Oyunu bitir, nəticəyə bax', 'end', 'main') : ''}${room ? (room.voice.on ? btn('Səsli danışıqdan çıx', 'voiceoff') : btn('Səsli danışığa qoşul', 'mic')) + btn('Dəvət linki göndər', 'share') : ''}<div class="row">${btn(sound ? 'Səsi bağla' : 'Səsi aç', 'sound')}${btn('Qaydalar', 'rules')}</div>${btn(room ? 'Otaqdan çıx' : 'Ana səhifə', 'leave')}<button class="link" data-a="close">Oyuna qayıt</button>`);
   },
   anon() {
     const ps = E.here(G).filter(p => p.id !== room.me);
@@ -393,7 +408,8 @@ const A = {
 };
 const F = {
   add() { const e = $('#nm'), n = E.cleanName(e.value); if (!n) return; if (names.length >= E.MAX) return toast('Ən çox ' + E.MAX + ' oyunçu'); if (names.includes(n)) return toast('Bu ad artıq var'); names.push(n); save('names', names); e.value = ''; render(); $('#nm').focus(); },
-  join() { const c = cleanCode($('#code').value); if (c.length !== CODE_LEN) { joinErr = `Kod ${CODE_LEN} hərfdən ibarətdir.`; return render(); } openRoom(c, $('#me').value, false); awake(); },
+  invite() { const n = E.cleanName($('#me').value); if (!n) { $('#me').focus(); return toast('Adını yaz'); } openRoom(invited, n, false); awake(); },
+  join() { invited = ''; const c = cleanCode($('#code').value); if (c.length !== CODE_LEN) { joinErr = `Kod ${CODE_LEN} hərfdən ibarətdir.`; return render(); } openRoom(c, $('#me').value, false); awake(); },
   async anon() {
     const text = $('#q').value.trim(), to = $('#to').value; if (!text) return;
     const ok = await room.wire.send({ k: 'q', id: Math.random().toString(36).slice(2, 12), to, text });
@@ -427,9 +443,9 @@ async function shareImage() {
 /* ---------- başlanğıc ---------- */
 {
   const code = cleanCode(location.hash.slice(1)), old = sess('room');
-  if (code.length === CODE_LEN) { if (old && old.code === code && Date.now() - old.t < 36e5) openRoom(code, old.name, false); else view = 'join'; }
+  if (code.length === CODE_LEN) { if (old && old.code === code && Date.now() - old.t < 36e5) openRoom(code, old.name, false); else openInvite(code, myName); }
 }
-addEventListener('hashchange', () => { const c = cleanCode(location.hash.slice(1)); if (c.length === CODE_LEN && c !== room?.code) { if (room) leaveRoom(); history.replaceState(null, '', '#' + c); view = 'join'; lastHtml = ''; render(); } });
+addEventListener('hashchange', () => { const c = cleanCode(location.hash.slice(1)); if (c.length === CODE_LEN && c !== room?.code) { if (room) leaveRoom(); history.replaceState(null, '', '#' + c); lastHtml = ''; openInvite(c, myName); render(); } });
 render();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
 })();
