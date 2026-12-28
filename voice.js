@@ -1,9 +1,12 @@
 /* Səsli danışıq: hər telefon qalanlarla birbaşa bağlanır (WebRTC), səs heç bir oyun serverindən keçmir.
    Qoşulma mesajları şifrəli otaq kanalı ilə gedir. Kiçik id-li tərəf təklif (offer) göndərir. */
 (() => {
-/* TURN: bəzi mobil şəbəkələr birbaşa əlaqəyə icazə vermir. Hesab açılsa, serveri bura əlavə et:
-   { urls: 'turn:...', username: '...', credential: '...' } */
+/* TURN (turn.js): bəzi mobil şəbəkələr birbaşa əlaqəyə icazə vermir, onda səs ötürücüdən keçir. */
 const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
+{
+  const t = window.TURN || {}, host = String(t.server || '').trim().replace(/^turns?:/, '').replace(/\?.*$/, '');
+  if (host && t.username && t.password) ICE.push({ urls: ['turn:' + host, 'turn:' + host + '?transport=tcp'], username: t.username.trim(), credential: t.password.trim() });
+}
 const rid = () => Math.random().toString(36).slice(2, 10);
 
 class Voice {
