@@ -34,6 +34,13 @@ const I = { back: '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', m
 const icon = (k, act, label) => `<button class="icon" data-a="${act}" aria-label="${label}">${I[k]}</button>`;
 const btn = (label, act, cls = '', extra = '') => `<button class="btn ${cls}" data-a="${act}" ${extra}>${label}</button>`;
 
+/* ---------- adsız sayğac ----------
+   Yalnız hadisənin adı gedir: oyunçu adları, cavablar və otaq kodu heç vaxt göndərilmir.
+   every=1 hər dəfə sayılır, əks halda eyni adam 8 saatda bir dəfə. Nəticə: duz-panel/stat */
+const STAT = { oynadi: 'Oyuna qoşuldu', 'oyun-bir': 'Oyun: bir telefonda', 'oyun-onlayn': 'Oyun: onlayn', 'oyun-18': 'Oyun: 18+ açıq', bitdi: 'Oyun nəticəyə çatdı', otaq: 'Onlayn otaq açıldı', 'qaldi-1': '1 dəqiqə qaldı', 'qaldi-5': '5 dəqiqə qaldı', 'qaldi-15': '15 dəqiqə qaldı', 'qaldi-30': '30 dəqiqə qaldı' };
+const stat = (n, every) => { try { window.goatcounter?.count?.({ path: 'duz-' + n, title: STAT[n], event: true, referrer: '', no_session: !!every }); } catch {} };
+let played = false, stayed = 0; const marks = [1, 5, 15, 30];
+
 /* ---------- göndərmə ---------- */
 const amHost = () => !!G && (G.mode === 'local' || (room && G.hostId === room.me));
 const mine = () => G.mode === 'local' || G.target === room.me;
@@ -41,10 +48,13 @@ function changed() {
   if (G.mode === 'local') save('local', G);
   else sess('room', { code: room.code, name: myName, G, t: Date.now() });
   if (amHost() && G.used.length) save('used', G.used);
+  if (!played && !['lobby', 'final'].includes(G.phase) && (G.mode === 'local' || E.by(G, room.me))) { played = true; stat('oynadi'); }
 }
 function apply(a) {
   if (!E.act(G, a, anon)) return false;
   if (room) { G.v++; beat(); }
+  if (a.t === 'start') { stat(G.mode === 'local' ? 'oyun-bir' : 'oyun-onlayn', 1); if (G.cfg.adult) stat('oyun-18', 1); }
+  if (a.t === 'end' && G.phase === 'final') stat('bitdi', 1);
   changed(); render(); return true;
 }
 function go(a) {
@@ -146,6 +156,7 @@ function onMessage(m) {
 let lastTick = Date.now();
 function tick() {
   const now = Date.now(), gap = now - lastTick; lastTick = now;
+  if (!document.hidden && marks.length && (stayed += Math.min(gap, 1000)) > marks[0] * 6e4) stat('qaldi-' + marks.shift());
   if (G && G.phase === 'spin' && amHost() && now > G.spin.at + E.SPIN_MS) { apply({ t: 'landed', host: true }); cue(); }
   const c = $('[data-clock]');
   if (c && G && G.deadline) {
@@ -367,7 +378,7 @@ const A = {
     setCfg(patch);
   },
   startlocal() { G = E.newGame('local', { ...cfg, near: true }, names.map((n, i) => E.freshPlayer('p' + i, n, i))); G.used = load('used', []); view = 'game'; apply({ t: 'start' }); awake(); },
-  create() { invited = ''; openRoom(newCode(), $('#me').value, true); awake(); },
+  create() { invited = ''; stat('otaq', 1); openRoom(newCode(), $('#me').value, true); awake(); },
   async copylink() {
     const url = inviteUrl();
     try { await navigator.clipboard.writeText(url); toast('Link kopyalandı, dostuna göndər'); } catch { openSheet(`<h2>Linki göndər</h2><p style="overflow-wrap:anywhere;user-select:all">${esc(url)}</p>${btn('Bağla', 'close', 'main')}`); }
